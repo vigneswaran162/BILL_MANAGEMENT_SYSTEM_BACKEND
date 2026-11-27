@@ -7,7 +7,7 @@ router.get('/GetReportDateWise', async (req, res) => {
   try {
     const start = new Date(`${req.query.FromDate}T00:00:00.000Z`)
     const end = new Date(`${req.query.ToDate || req.query.FromDate}T23:59:59.999Z`)
-    const bills = await Bill.find({ date: { $gte: start, $lte: end } }).sort({ date: 1 })
+    const bills = await Bill.find({ date: { $gte: start, $lte: end }, status: { $ne: 'Cancelled' } }).sort({ date: 1 })
     res.send(bills.flatMap((b) => b.itemDet.map((d) => ({
       BillNo: b.billNo, Date: b.date, PayementMode: b.paymentMode, ItemName: d.itemName,
       UOM: d.uom, Quantity: d.quantity, Rate: d.rate, Amount: d.amount, TotalAmount: b.totalAmount,
